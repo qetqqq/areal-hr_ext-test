@@ -1,52 +1,52 @@
 <mxfile host="app.diagrams.net" modified="2026-12-07T14:00:00.000Z" agent="Mozilla/5.0" version="24.7.17" type="device">
   <diagram id="hr-ext-schema" name="DB Schema">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1600" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1500" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
         <!-- organizations -->
         <mxCell id="org" value="organizations&#xa;---&#xa;id BIGINT (PK)&#xa;name VARCHAR(255)&#xa;comment TEXT&#xa;created_at TIMESTAMPTZ&#xa;updated_at TIMESTAMPTZ&#xa;deleted_at TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="60" y="60" width="220" height="120" as="geometry" />
+          <mxGeometry x="60" y="60" width="320" height="155" as="geometry" />
         </mxCell>
 
         <!-- departments -->
         <mxCell id="dept" value="departments&#xa;---&#xa;id BIGINT (PK)&#xa;organization_id BIGINT (FK)&#xa;parent_id BIGINT (FK)&#xa;name VARCHAR(255)&#xa;comment TEXT&#xa;created_at TIMESTAMPTZ&#xa;updated_at TIMESTAMPTZ&#xa;deleted_at TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="360" y="60" width="230" height="150" as="geometry" />
+          <mxGeometry x="450" y="60" width="350" height="195" as="geometry" />
         </mxCell>
 
         <!-- positions -->
         <mxCell id="pos" value="positions&#xa;---&#xa;id BIGINT (PK)&#xa;name VARCHAR(255)&#xa;created_at TIMESTAMPTZ&#xa;updated_at TIMESTAMPTZ&#xa;deleted_at TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="680" y="60" width="200" height="100" as="geometry" />
+          <mxGeometry x="900" y="60" width="330" height="155" as="geometry" />
         </mxCell>
 
         <!-- employees -->
         <mxCell id="emp" value="employees&#xa;---&#xa;id BIGINT (PK)&#xa;last_name VARCHAR(100)&#xa;first_name VARCHAR(100)&#xa;middle_name VARCHAR(100)&#xa;birth_date DATE&#xa;passport_series VARCHAR(4)&#xa;passport_number VARCHAR(6)&#xa;passport_issued_by TEXT&#xa;passport_issued_date DATE&#xa;passport_division_code VARCHAR(7)&#xa;address_region VARCHAR(255)&#xa;address_locality VARCHAR(255)&#xa;address_street VARCHAR(255)&#xa;address_house VARCHAR(30)&#xa;address_building VARCHAR(30)&#xa;address_apartment VARCHAR(30)&#xa;created_at / updated_at / deleted_at TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="60" y="270" width="250" height="250" as="geometry" />
+          <mxGeometry x="60" y="350" width="340" height="465" as="geometry" />
         </mxCell>
 
         <!-- files -->
         <mxCell id="files" value="files&#xa;---&#xa;id BIGINT (PK)&#xa;employee_id BIGINT (FK)&#xa;name VARCHAR(255)&#xa;file_path TEXT&#xa;mime_type VARCHAR(255)&#xa;file_size BIGINT&#xa;created_at / updated_at / deleted_at TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="380" y="270" width="220" height="140" as="geometry" />
+          <mxGeometry x="480" y="350" width="320" height="235" as="geometry" />
         </mxCell>
 
         <!-- hr_operations -->
         <mxCell id="hr_ops" value="hr_operations&#xa;---&#xa;id BIGINT (PK)&#xa;employee_id BIGINT (FK)&#xa;department_id BIGINT (FK)&#xa;position_id BIGINT (FK)&#xa;operation_type VARCHAR(30)&#xa;salary NUMERIC(12,2)&#xa;operation_date TIMESTAMPTZ&#xa;created_by BIGINT (FK users)&#xa;created_at / updated_at / deleted_at TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="680" y="270" width="240" height="180" as="geometry" />
+          <mxGeometry x="900" y="350" width="370" height="305" as="geometry" />
         </mxCell>
 
         <!-- users -->
         <mxCell id="users" value="users&#xa;---&#xa;id BIGINT (PK)&#xa;last_name VARCHAR(100)&#xa;first_name VARCHAR(100)&#xa;middle_name VARCHAR(100)&#xa;login VARCHAR(100)&#xa;password_hash TEXT&#xa;role VARCHAR(30)&#xa;created_at / updated_at / deleted_at TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="60" y="570" width="220" height="170" as="geometry" />
+          <mxGeometry x="480" y="850" width="320" height="225" as="geometry" />
         </mxCell>
 
         <!-- history -->
         <mxCell id="hist" value="history&#xa;---&#xa;id BIGINT (PK)&#xa;entity_type VARCHAR(50)&#xa;entity_id BIGINT&#xa;user_id BIGINT (FK)&#xa;changed_fields JSONB&#xa;changed_at TIMESTAMPTZ&#xa;created_at / updated_at / deleted_at TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="380" y="570" width="240" height="160" as="geometry" />
+          <mxGeometry x="900" y="850" width="370" height="225" as="geometry" />
         </mxCell>
 
         <mxCell id="edge_org_dept" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="org" target="dept"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="edge_dept_parent" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="dept" target="dept"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="620" y="130" /><mxPoint x="620" y="230" /></Array></mxGeometry></mxCell>
+        <mxCell id="edge_dept_parent" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="dept" target="dept"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="850" y="160" /><mxPoint x="850" y="235" /></Array></mxGeometry></mxCell>
         <mxCell id="edge_emp_files" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="emp" target="files"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="edge_emp_ops" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="emp" target="hr_ops"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="edge_dept_ops" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="dept" target="hr_ops"><mxGeometry relative="1" as="geometry" /></mxCell>
