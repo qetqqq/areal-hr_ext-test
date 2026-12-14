@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-hr_ext}
+      POSTGRES_USER: ${DB_USER:-hr_ext}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-hr_ext_dev}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-hr_ext} -d ${DB_NAME:-hr_ext}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build:
+      context: .
+      dockerfile: containers/api/Dockerfile
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-hr_ext}
+      DB_USER: ${DB_USER:-hr_ext}
+      DB_PASSWORD: ${DB_PASSWORD:-hr_ext_dev}
+      PORT: 3000
+    depends_on:
+      db:
+        condition: service_healthy
+  app:
+    build:
+      context: .
+      dockerfile: containers/app/Dockerfile
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      - api
+volumes:
+  postgres_data:

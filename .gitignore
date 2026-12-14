@@ -222,3 +222,13 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 .idea/
+
+# Node.js
+node_modules/
+api/dist/
+app/dist/
+npm-debug.log*
+
+# Local environment and generated data
+.env
+.DS_Store
