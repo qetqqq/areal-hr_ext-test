@@ -18,5 +18,11 @@ async function createServer(): Promise<express.Express> {
 export async function handleRequest(request: Request, response: Response): Promise<void> {
   serverPromise ??= createServer();
   const server = await serverPromise;
+  const incomingUrl = new URL(request.url ?? '/', 'http://localhost');
+  const route = incomingUrl.searchParams.get('__path');
+  if (route?.startsWith('/api/')) {
+    incomingUrl.searchParams.delete('__path');
+    request.url = `${route}${incomingUrl.search ? `?${incomingUrl.searchParams}` : ''}`;
+  }
   server(request, response);
 }

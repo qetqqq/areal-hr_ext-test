@@ -1,4 +1,10 @@
 {
   "installCommand": "npm install",
-  "buildCommand": "npm run migration:up"
+  "buildCommand": "npm run migration:up",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index?__path=/api/:path*"
+    }
+  ]
 }
