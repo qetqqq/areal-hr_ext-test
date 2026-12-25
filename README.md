@@ -54,7 +54,7 @@ Vite frontend: <http://localhost:5173>. Для локального режима
 
 ## Публичная демонстрация
 
-Руководство по отдельному размещению frontend в Vercel и API/БД в Render находится в [`docs/deployment.md`](docs/deployment.md). Публичный запуск требует настроенных внешних сервисов и секретов; до этого приложение работает локально через Docker Compose.
+Руководство по публикации двух Vercel-проектов (frontend и NestJS API) с Neon Free находится в [`docs/deployment.md`](docs/deployment.md). Публичная ссылка появится после подключения базы и настройки переменных окружения.
 
 ## Git
 
